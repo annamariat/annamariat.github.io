@@ -9,6 +9,7 @@ const links = [
   { href: '#about', label: 'Обо мне' },
   { href: '#skills', label: 'Навыки' },
   { href: '#projects', label: 'Работы' },
+  { href: '#services', label: 'Услуги' },
   { href: '#contacts', label: 'Контакты' },
 ];
 

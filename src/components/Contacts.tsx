@@ -22,12 +22,12 @@ export function Contacts() {
     <section id="contacts" className={styles.section} aria-labelledby="contacts-title">
       <Reveal className={styles.box}>
         <div className={styles.planet} aria-hidden="true" />
-        <p className={styles.label}>04 · Контакты</p>
+        <p className={styles.label}>06 · Контакты</p>
         <h2 id="contacts-title" className={styles.title}>
           Давайте построим <em>что-то большое</em>
         </h2>
         <p className={styles.text}>
-          Ищу команду, где смогу расти и приносить пользу: фронтенд, фулстек, стажировка. Отвечаю быстро.
+          Ищу команду, где смогу расти и приносить пользу, и беру проекты на заказ. Напишите — отвечу быстро.
         </p>
 
         <div className={styles.links}>
