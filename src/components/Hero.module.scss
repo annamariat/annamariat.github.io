@@ -1,0 +1,348 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px clamp(20px, 6vw, 96px) 100px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  color: var(--muted);
+  backdrop-filter: blur(6px);
+  animation: fade-up 0.8s 0.1s both;
+}
+
+// зелёный «маячок»: пульсирует, как сигнал со спутника
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3df2a6;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #3df2a6;
+    animation: ping 1.8s ease-out infinite;
+  }
+}
+
+.title {
+  margin-top: 28px;
+  font-size: clamp(40px, 5.8vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.word {
+  display: block;
+  white-space: nowrap; // не переносить фамилию посередине
+  color: var(--text);
+  text-shadow: 0 0 40px var(--glow);
+}
+
+// фамилия переливается от одного акцентного цвета к другому:
+// каждая буква получает свой оттенок (--k от 0 до 1), получается градиент
+.accent .letter {
+  color: color-mix(in oklab, var(--accent-2) calc(var(--k) * 100%), var(--accent));
+}
+
+.letter {
+  display: inline-block;
+  animation: letter-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.045s);
+}
+
+.role {
+  margin-top: 28px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+  animation: fade-up 0.8s 1s both;
+}
+
+.roleMark {
+  color: var(--accent);
+  font-family: var(--font-mono), monospace;
+}
+
+.tagline {
+  max-width: 560px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 18px;
+  animation: fade-up 0.8s 1.15s both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+  animation: fade-up 0.8s 1.3s both;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.primary {
+  color: var(--bg);
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 40px var(--glow);
+
+  span {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px var(--glow);
+
+    span {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(6px);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+}
+
+// ===== Солнечная система вокруг фото =====
+
+.system {
+  --size: min(560px, 42vw);
+  position: relative;
+  justify-self: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  animation: zoom-in 1.4s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.glow {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  filter: blur(30px);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.photo {
+  position: absolute;
+  inset: 27%;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 0 80px var(--glow);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+  animation: spin var(--speed) linear infinite;
+}
+
+.orbitInner {
+  --speed: 38s;
+  --r: calc(var(--size) * 0.34);
+  inset: 16%;
+}
+
+.orbitOuter {
+  --speed: 60s;
+  --r: calc(var(--size) * 0.5);
+  inset: 0;
+  animation-direction: reverse;
+
+  .chip {
+    animation-direction: normal;
+  }
+}
+
+// планета стоит в центре орбиты, поворачивается на свой угол и «отъезжает» на радиус
+.planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)));
+}
+
+// подпись крутится в обратную сторону — поэтому всегда остаётся ровной
+.chip {
+  display: block;
+  translate: -50% -50%;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 25%, transparent);
+  animation: spin var(--speed) linear infinite reverse;
+}
+
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  translate: -50% 0;
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  text-decoration: none;
+  animation: fade-up 0.8s 1.8s both;
+}
+
+.mouse {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid var(--muted);
+  border-radius: 12px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 3px;
+    height: 7px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: wheel 1.8s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 110px;
+    text-align: center;
+  }
+
+  .system {
+    --size: min(400px, 86vw);
+    order: -1;
+  }
+
+  .tagline {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+
+  .chip {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(8deg);
+    filter: blur(8px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-20deg);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+@keyframes ping {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes wheel {
+  50% {
+    transform: translateY(8px);
+    opacity: 0.3;
+  }
+}

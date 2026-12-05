@@ -1,0 +1,172 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.text {
+  display: grid;
+  gap: 20px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--muted);
+
+  p:first-child {
+    color: var(--text);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// стеклянная карточка с цифрой
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+}
+
+.value {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(38px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(120deg, var(--text), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+// ===== Созвездие-путь =====
+
+.journeyTitle {
+  margin: clamp(72px, 9vw, 120px) 0 40px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+}
+
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 48px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding-top: 40px;
+
+  // светящаяся линия, которая соединяет звёзды
+  &::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 20px;
+    right: -28px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent-2) 40%, transparent));
+    opacity: 0.5;
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+}
+
+.star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  // четырёхконечная звезда из clip-path
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  background: var(--text);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.current .star {
+  background: var(--accent-2);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.stepNum {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.stepTitle {
+  margin: 6px 0 8px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.stepText {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.current .stepTitle {
+  color: var(--accent-2);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .journey {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-left: 36px;
+  }
+
+  .step {
+    padding-top: 0;
+
+    // на телефоне линия идёт вниз
+    &::before {
+      top: 24px;
+      left: -27px;
+      right: auto;
+      bottom: -32px;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(180deg, var(--accent), transparent);
+    }
+  }
+
+  .star {
+    left: -36px;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: scale(1.4) rotate(45deg);
+  }
+}
