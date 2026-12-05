@@ -1,11 +1,13 @@
 import { About } from '@/components/About';
 import { ConsoleGreeting } from '@/components/ConsoleGreeting';
+import { CaseStudy } from '@/components/CaseStudy';
 import { CometCursor } from '@/components/CometCursor';
 import { Contacts } from '@/components/Contacts';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { Projects } from '@/components/Projects';
+import { Services } from '@/components/Services';
 import { Skills } from '@/components/Skills';
 import { Starfield } from '@/components/Starfield';
 
@@ -22,6 +24,8 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
+        <CaseStudy />
+        <Services />
         <Contacts />
       </main>
       <Footer />
