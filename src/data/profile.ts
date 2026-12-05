@@ -12,7 +12,7 @@ export const profile = {
   github: 'https://github.com/annamariat',
   email: 'Leravalera71288@yandex.ru',
   // Ник в Telegram без «@». Пока пусто — кнопка Telegram не показывается.
-  telegram: '',
+  telegram: 'AnnalunaMariaT',
   // Репозиторий с кодом этого сайта
   sourceCode: 'https://github.com/annamariat/annamariat.github.io',
 };
