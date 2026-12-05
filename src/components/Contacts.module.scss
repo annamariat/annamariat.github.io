@@ -108,3 +108,35 @@
     border-color: var(--accent);
   }
 }
+
+// Кнопка MAX в фирменных цветах мессенджера — её узнают с первого взгляда
+.max {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px 12px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(100deg, #3a8bff, #7a3cff);
+  box-shadow: 0 0 40px rgba(110, 80, 255, 0.45);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.maxLogo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #fff;
+  color: #5a4bff;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+}

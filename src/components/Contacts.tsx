@@ -36,6 +36,14 @@ export function Contacts() {
               Написать в Telegram <span aria-hidden="true">↗</span>
             </a>
           )}
+          {profile.max && (
+            <a className={styles.max} href={profile.max} target="_blank" rel="noreferrer">
+              <span className={styles.maxLogo} aria-hidden="true">
+                M
+              </span>
+              Написать в MAX <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <a className={profile.telegram ? styles.secondary : styles.primary} href={`mailto:${profile.email}`}>
             Написать на почту
           </a>

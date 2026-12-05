@@ -13,6 +13,8 @@ export const profile = {
   email: 'Leravalera71288@yandex.ru',
   // Ник в Telegram без «@». Пока пусто — кнопка Telegram не показывается.
   telegram: 'AnnalunaMariaT',
+  // Ссылка на профиль в мессенджере MAX (работает в России без VPN). Пока пусто — кнопка не показывается.
+  max: '',
   // Репозиторий с кодом этого сайта
   sourceCode: 'https://github.com/annamariat/annamariat.github.io',
 };
