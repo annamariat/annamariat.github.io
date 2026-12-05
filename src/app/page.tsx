@@ -3,6 +3,7 @@ import { ConsoleGreeting } from '@/components/ConsoleGreeting';
 import { CaseStudy } from '@/components/CaseStudy';
 import { CometCursor } from '@/components/CometCursor';
 import { Contacts } from '@/components/Contacts';
+import { Faq } from '@/components/Faq';
 import { FloatingContact } from '@/components/FloatingContact';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
@@ -28,6 +29,7 @@ export default function Home() {
         <Projects />
         <CaseStudy />
         <Services />
+        <Faq />
         <Contacts />
       </main>
       <Footer />

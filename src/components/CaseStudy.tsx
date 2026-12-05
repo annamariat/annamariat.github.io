@@ -44,7 +44,7 @@ export function CaseStudy() {
             <ul className={styles.solution}>
               {solution.map((s) => (
                 <li key={s.title}>
-                  <h4>{s.title}</h4>
+                  <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </li>
               ))}

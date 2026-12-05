@@ -1,0 +1,90 @@
+.list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+
+  &[open] {
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none; // убираем стандартный треугольник
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover .icon {
+    border-color: var(--accent);
+  }
+}
+
+// плюсик, который поворачивается в крестик
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+}
+
+.item[open] .icon {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+}
+
+.answer {
+  padding: 0 26px 24px;
+  color: var(--muted);
+  font-size: 16px;
+  animation: answer-in 0.35s ease;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
