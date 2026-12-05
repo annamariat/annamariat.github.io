@@ -15,13 +15,37 @@ const links = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const [progress, setProgress] = useState(0);
 
   // после небольшой прокрутки шапка становится «стеклянной»
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? window.scrollY / max : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // какой раздел сейчас на экране — тот пункт меню и подсвечиваем
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector(l.href))
+      .filter((el): el is Element => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive('#' + entry.target.id);
+        }
+      },
+      // считаем раздел активным, когда он пересекает середину экрана
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
   }, []);
 
   const go = () => {
@@ -40,7 +64,12 @@ export function Header() {
 
       <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`} aria-label="Разделы сайта">
         {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={go}>
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={go}
+            aria-current={active === link.href ? 'true' : undefined}
+          >
             {link.label}
           </a>
         ))}
@@ -59,6 +88,9 @@ export function Header() {
           <span />
         </button>
       </div>
+
+      {/* полоска прогресса прочтения страницы */}
+      <span className={styles.progress} style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
     </header>
   );
 }

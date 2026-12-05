@@ -42,11 +42,11 @@ export function Hero() {
         <p className={styles.tagline}>{profile.tagline}</p>
 
         <div className={styles.actions}>
-          <WarpLink href="#projects" className={styles.primary}>
+          <WarpLink href="#projects" className={styles.primary} magnetic>
             Смотреть работы
             <span aria-hidden="true">→</span>
           </WarpLink>
-          <WarpLink href="#contacts" className={styles.secondary}>
+          <WarpLink href="#contacts" className={styles.secondary} magnetic>
             Связаться
           </WarpLink>
         </div>

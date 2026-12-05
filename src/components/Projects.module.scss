@@ -153,7 +153,8 @@
   transition: background-position 1.2s ease;
 }
 
-.card:hover .scrollable {
+.card:hover .scrollable,
+.inView .scrollable {
   background-position: bottom center;
   transition: background-position 9s linear;
 }

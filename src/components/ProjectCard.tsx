@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Project } from '@/data/projects';
 import styles from './Projects.module.scss';
 
@@ -10,6 +10,19 @@ function host(url: string) {
 
 export function ProjectCard({ project }: { project: Project }) {
   const ref = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  // На телефоне нет наведения мышью, поэтому длинный скриншот
+  // прокручивается сам, когда карточка оказывается на экране.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !project.fullImage || !window.matchMedia('(hover: none)').matches) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.3, // карточка может быть выше экрана, поэтому хватит трети
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [project.fullImage]);
 
   // «прожектор»: запоминаем, где мышь, а CSS рисует там световое пятно
   const onMove = (e: React.PointerEvent) => {
@@ -25,7 +38,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       ref={ref}
-      className={`${styles.card} ${project.featured ? styles.featured : ''}`}
+      className={`${styles.card} ${project.featured ? styles.featured : ''} ${inView ? styles.inView : ''}`}
       onPointerMove={onMove}
     >
       <div className={styles.frame}>

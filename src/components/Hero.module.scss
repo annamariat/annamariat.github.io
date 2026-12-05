@@ -116,6 +116,7 @@
   text-decoration: none;
   transition:
     transform 0.25s ease,
+    translate 0.2s ease-out,
     box-shadow 0.25s ease,
     background-color 0.25s ease;
 }

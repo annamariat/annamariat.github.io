@@ -1,0 +1,32 @@
+.comet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none; // не мешает кликать
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &[data-visible='true'] {
+    opacity: 1;
+  }
+
+  span {
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 70%, transparent);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%);
+    box-shadow: 0 0 24px var(--glow);
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.3s ease;
+  }
+
+  &[data-hover='true'] span {
+    transform: scale(1.8);
+    border-color: var(--accent);
+  }
+}
