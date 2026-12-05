@@ -14,7 +14,7 @@ export const profile = {
   // Ник в Telegram без «@». Пока пусто — кнопка Telegram не показывается.
   telegram: 'AnnalunaMariaT',
   // Ссылка на профиль в мессенджере MAX (работает в России без VPN). Пока пусто — кнопка не показывается.
-  max: '',
+  max: 'https://max.ru/u/f9LHodD0cOLRKiOhd4ZGYXF-s0NhbFFvBQH34baGF518IG_-iBSx3A_FGs4',
   // Репозиторий с кодом этого сайта
   sourceCode: 'https://github.com/annamariat/annamariat.github.io',
 };
