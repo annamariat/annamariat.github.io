@@ -1,0 +1,118 @@
+export type Project = {
+  id: string;
+  title: string;
+  kind: string; // «коммерческий», «пет-проект», «своя библиотека»…
+  description: string;
+  highlights: string[];
+  stack: string[];
+  image: string; // скриншот первого экрана
+  fullImage?: string; // длинный скриншот всей страницы — прокручивается при наведении
+  demo?: string;
+  code?: string;
+  note?: string; // мелкая подпись под ссылками
+  featured?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    id: 'dessert-chita',
+    title: 'Dessert.Chita',
+    kind: 'Реальный заказчик',
+    description:
+      'Сайт домашней кондитерской из Читы: каталог десертов, конструктор бенто-торта с надписью, корзина и оформление заказа. Делала всё сама: от структуры и дизайна до автотестов.',
+    highlights: [
+      'Интерактивный торт «в разрезе» на SVG: видно все слои начинки',
+      'Конструктор бенто, каталог с фильтрами, корзина и заказ',
+      'Три темы оформления и сезонные эффекты, которые можно выключить',
+      'Автотесты Playwright в трёх браузерах',
+    ],
+    stack: ['Next.js 16', 'App Router', 'TypeScript', 'SCSS-модули', 'Playwright'],
+    image: '/projects/dessert-chita.jpg',
+    fullImage: '/projects/dessert-chita-full.jpg',
+    demo: 'https://annamariat.github.io/dessert-chita-demo/',
+    note: 'Код в закрытом репозитории — покажу на собеседовании.',
+    featured: true,
+  },
+  {
+    id: 'stellar-burgers',
+    title: 'Stellar Burgers',
+    kind: 'SPA',
+    description:
+      'Космическая бургерная: конструктор бургера, лента заказов в реальном времени, авторизация и личный кабинет.',
+    highlights: [
+      'Redux Toolkit: пять слайсов, createAsyncThunk, селекторы',
+      'Модальные окна по адресу: кнопка «Назад» закрывает окно',
+      'Автообновление токена и защищённые маршруты',
+    ],
+    stack: ['React 19', 'Redux Toolkit', 'React Router 7', 'Jest', 'Playwright', 'Storybook'],
+    image: '/projects/stellar-burgers.jpg',
+    demo: 'https://annamariat.github.io/stellar-burgers/',
+    code: 'https://github.com/annamariat/stellar-burgers',
+  },
+  {
+    id: 'web-larek-express',
+    title: 'Веб-ларёк: бэкенд',
+    kind: 'Node.js API',
+    description:
+      'REST API интернет-магазина: каталог, заказы с проверкой суммы на сервере, регистрация, админка с ролями и загрузка картинок.',
+    highlights: [
+      'JWT: refresh-токен в httpOnly-куке с ротацией, пароли в bcrypt',
+      'Защита входа от перебора паролей, заголовки helmet',
+      '34 автотеста (Jest + supertest) в GitHub Actions',
+    ],
+    stack: ['Node.js', 'Express', 'TypeScript', 'MongoDB', 'JWT', 'Jest'],
+    image: '/projects/larek-api-products.jpg',
+    demo: 'https://web-larek-rstr.onrender.com',
+    code: 'https://github.com/annamariat/web-larek-express',
+    note: 'Бесплатный сервер «просыпается» до минуты.',
+  },
+  {
+    id: 'react-animated-modal',
+    title: 'react-animated-modal',
+    kind: 'Своя библиотека',
+    description:
+      'Доступное модальное окно для React с анимацией закрытия. Выросло из Stellar Burgers и теперь подключается туда как пакет.',
+    highlights: [
+      '4 анимации, включая «космическую» warp',
+      'Ловушка фокуса, aria-modal, вложенные окна',
+      '~2 КБ без зависимостей, типы TypeScript в комплекте',
+    ],
+    stack: ['React', 'TypeScript', 'Vite library mode', 'Jest'],
+    image: '/projects/react-modal.jpg',
+    demo: 'https://annamariat.github.io/react-animated-modal/',
+    code: 'https://github.com/annamariat/react-animated-modal',
+  },
+  {
+    id: 'vue-burger',
+    title: 'Vue Burger',
+    kind: 'Vue 3',
+    description:
+      'Тот же конструктор бургера, но на Vue 3 и Pinia: переписала его, чтобы честно сравнить Vue и React.',
+    highlights: [
+      'Перетаскивание начинок мышью и с клавиатуры',
+      'Модальное окно как дочерний маршрут',
+      '35 тестов Vitest и Vue Test Utils',
+    ],
+    stack: ['Vue 3', 'Pinia', 'Vue Router', 'TypeScript', 'Vitest'],
+    image: '/projects/vue-burger.jpg',
+    demo: 'https://annamariat.github.io/vue-burger-constructor/',
+    code: 'https://github.com/annamariat/vue-burger-constructor',
+  },
+  {
+    id: 'blog-customizer',
+    title: 'Blog Customizer',
+    kind: 'React',
+    description:
+      'Панель настройки оформления статьи: шрифт, размер, цвета и ширина. Изменения применяются по кнопке и сбрасываются одним нажатием.',
+    highlights: [
+      'Своё состояние у формы и у страницы',
+      'Настройки через CSS-переменные',
+      'Компоненты в Storybook',
+    ],
+    stack: ['React', 'TypeScript', 'SCSS', 'Storybook'],
+    image: '/projects/blog-customizer.jpg',
+    fullImage: '/projects/blog-customizer-full.jpg',
+    demo: 'https://annamariat.github.io/blog-customizer/',
+    code: 'https://github.com/annamariat/blog-customizer',
+  },
+];

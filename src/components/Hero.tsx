@@ -1,0 +1,89 @@
+import { profile } from '@/data/profile';
+import { WarpLink } from './WarpLink';
+import styles from './Hero.module.scss';
+
+// Технологии, которые летают по орбитам вокруг фото
+const innerOrbit = ['React', 'Next.js', 'TypeScript'];
+const outerOrbit = ['Node.js', 'Vue', 'MongoDB', 'Redux', 'Playwright'];
+
+/** Разбиваем слово на буквы, чтобы каждая «взлетала» со своей задержкой */
+function Letters({ text, start = 0, accent = false }: { text: string; start?: number; accent?: boolean }) {
+  return (
+    <span className={`${styles.word} ${accent ? styles.accent : ''}`} aria-hidden="true">
+      {[...text].map((ch, i) => (
+        <span key={i} className={styles.letter} style={{ '--i': start + i, '--k': i / Math.max(1, text.length - 1) } as React.CSSProperties}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function Hero() {
+  const [first, last] = profile.name.split(' ');
+
+  return (
+    <section className={styles.hero} id="top">
+      <div className={styles.text}>
+        <p className={styles.status}>
+          <span className={styles.pulse} aria-hidden="true" />
+          Открыта к предложениям · {profile.city}, {profile.timezone}
+        </p>
+
+        <h1 className={styles.title}>
+          <span className="visually-hidden">{profile.name}</span>
+          <Letters text={first} />
+          <Letters text={last} start={first.length} accent />
+        </h1>
+
+        <p className={styles.role}>
+          <span className={styles.roleMark}>{'//'}</span> {profile.role}
+        </p>
+        <p className={styles.tagline}>{profile.tagline}</p>
+
+        <div className={styles.actions}>
+          <WarpLink href="#projects" className={styles.primary}>
+            Смотреть работы
+            <span aria-hidden="true">→</span>
+          </WarpLink>
+          <WarpLink href="#contacts" className={styles.secondary}>
+            Связаться
+          </WarpLink>
+        </div>
+      </div>
+
+      <div className={styles.system} aria-hidden="true">
+        <div className={styles.glow} />
+        <div className={`${styles.orbit} ${styles.orbitOuter}`}>
+          {outerOrbit.map((name, i) => (
+            <span
+              key={name}
+              className={styles.planet}
+              style={{ '--a': `${(360 / outerOrbit.length) * i}deg` } as React.CSSProperties}
+            >
+              <span className={styles.chip}>{name}</span>
+            </span>
+          ))}
+        </div>
+        <div className={`${styles.orbit} ${styles.orbitInner}`}>
+          {innerOrbit.map((name, i) => (
+            <span
+              key={name}
+              className={styles.planet}
+              style={{ '--a': `${(360 / innerOrbit.length) * i + 30}deg` } as React.CSSProperties}
+            >
+              <span className={styles.chip}>{name}</span>
+            </span>
+          ))}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={styles.photo} src={profile.photo} alt="" width={400} height={400} />
+      </div>
+
+      <WarpLink href="#about" className={styles.scrollHint}>
+        <span className={styles.mouse} aria-hidden="true" />
+        <span>Листайте вниз</span>
+      </WarpLink>
+    </section>
+  );
+}
