@@ -5,6 +5,7 @@ import { CometCursor } from '@/components/CometCursor';
 import { Contacts } from '@/components/Contacts';
 import { FloatingContact } from '@/components/FloatingContact';
 import { Footer } from '@/components/Footer';
+import { JsonLd } from '@/components/JsonLd';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { Projects } from '@/components/Projects';
@@ -33,6 +34,7 @@ export default function Home() {
       <FloatingContact />
       <CometCursor />
       <ConsoleGreeting />
+      <JsonLd />
     </>
   );
 }

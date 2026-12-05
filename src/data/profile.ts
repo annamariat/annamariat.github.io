@@ -6,7 +6,7 @@ export const profile = {
   role: 'Фулстек-разработчица',
   city: 'Чита',
   timezone: 'UTC+9',
-  photo: '/anna.jpg',
+  photo: '/anna.webp',
   tagline:
     'Создаю интерфейсы, которые хочется трогать, и серверы, которым можно доверять. React, Next.js, Vue, Node.js.',
   github: 'https://github.com/annamariat',

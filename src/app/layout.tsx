@@ -1,28 +1,30 @@
 import type { Metadata, Viewport } from 'next';
 import { Unbounded, Manrope, JetBrains_Mono } from 'next/font/google';
+import { SITE_URL } from '@/data/site';
 import { THEME_STORAGE_KEY, THEMES } from '@/data/themes';
 import './globals.scss';
 
 // Шрифты скачиваются при сборке и кладутся рядом с сайтом —
 // посетителю не нужно ходить за ними на Google (а в России это бывает медленно).
+// Все три — «переменные» шрифты: один файл содержит сразу все толщины,
+// поэтому weight не указываем — так файлов меньше и сайт грузится быстрее.
 const display = Unbounded({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '600', '800'],
   variable: '--font-display',
 });
 const body = Manrope({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '700'],
   variable: '--font-body',
 });
 const mono = JetBrains_Mono({
   subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500'],
   variable: '--font-mono',
+  preload: false, // моноширинный нужен только для мелких подписей — не задерживаем ради него первый экран
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://annamariat.github.io'),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' }, // «главный» адрес страницы для поисковиков
   title: 'Анна Вахрушева — фулстек-разработчица',
   description:
     'Портфолио Анны Вахрушевой: React, Next.js, Vue, Node.js. Сайт кондитерской Dessert.Chita, Stellar Burgers, бэкенд на Express и другие проекты.',
