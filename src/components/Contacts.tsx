@@ -22,7 +22,7 @@ export function Contacts() {
     <section id="contacts" className={styles.section} aria-labelledby="contacts-title">
       <Reveal className={styles.box}>
         <div className={styles.planet} aria-hidden="true" />
-        <p className={styles.label}>06 · Контакты</p>
+        <p className={styles.label}>07 · Контакты</p>
         <h2 id="contacts-title" className={styles.title}>
           Давайте построим <em>что-то большое</em>
         </h2>

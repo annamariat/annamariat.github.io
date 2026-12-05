@@ -83,12 +83,12 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className={styles.links}>
           {project.demo && (
             <a href={project.demo} target="_blank" rel="noreferrer" className={styles.demo}>
-              Открыть демо <span aria-hidden="true">↗</span>
+              Открыть демо<span className="visually-hidden"> проекта {project.title}</span> <span aria-hidden="true">↗</span>
             </a>
           )}
           {project.code && (
             <a href={project.code} target="_blank" rel="noreferrer" className={styles.code}>
-              Код на GitHub <span aria-hidden="true">↗</span>
+              Код на GitHub<span className="visually-hidden"> проекта {project.title}</span> <span aria-hidden="true">↗</span>
             </a>
           )}
         </div>
