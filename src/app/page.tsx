@@ -1,5 +1,6 @@
 import { About } from '@/components/About';
 import { ConsoleGreeting } from '@/components/ConsoleGreeting';
+import { CometCursor } from '@/components/CometCursor';
 import { Contacts } from '@/components/Contacts';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -24,6 +25,7 @@ export default function Home() {
         <Contacts />
       </main>
       <Footer />
+      <CometCursor />
       <ConsoleGreeting />
     </>
   );

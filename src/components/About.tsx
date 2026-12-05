@@ -1,4 +1,5 @@
 import { about, journey, stats } from '@/data/profile';
+import { Counter } from './Counter';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 import styles from './About.module.scss';
@@ -27,7 +28,7 @@ export function About() {
         <ul className={styles.stats}>
           {stats.map((s, i) => (
             <Reveal as="li" key={s.label} className={styles.stat} delay={i * 0.08}>
-              <span className={styles.value}>{s.value}</span>
+              <Counter value={s.value} className={styles.value} />
               <span className={styles.statLabel}>{s.label}</span>
             </Reveal>
           ))}
