@@ -3,6 +3,7 @@ import { ConsoleGreeting } from '@/components/ConsoleGreeting';
 import { CaseStudy } from '@/components/CaseStudy';
 import { CometCursor } from '@/components/CometCursor';
 import { Contacts } from '@/components/Contacts';
+import { FloatingContact } from '@/components/FloatingContact';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
@@ -29,6 +30,7 @@ export default function Home() {
         <Contacts />
       </main>
       <Footer />
+      <FloatingContact />
       <CometCursor />
       <ConsoleGreeting />
     </>
