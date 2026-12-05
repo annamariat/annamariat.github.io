@@ -178,6 +178,7 @@
   height: 46%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: 46% 38%; // лицо — в центре круга
   border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
   box-shadow:
     0 0 0 8px color-mix(in srgb, var(--accent) 12%, transparent),
