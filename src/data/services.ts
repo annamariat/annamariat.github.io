@@ -73,8 +73,8 @@ export const caseStudy = {
     'Удобно с телефона: отдельные автотесты проверяют вёрстку на маленьких экранах',
   ],
   images: [
-    { src: '/projects/chita-constructor.jpg', alt: 'Конструктор бенто: надпись «Мам, ты лучшая!» на эскизе торта' },
-    { src: '/projects/chita-catalog.jpg', alt: 'Каталог Dessert.Chita на телефоне' },
+    { src: '/projects/chita-constructor.webp', alt: 'Конструктор бенто: надпись «Мам, ты лучшая!» на эскизе торта' },
+    { src: '/projects/chita-catalog.webp', alt: 'Каталог Dessert.Chita на телефоне' },
   ],
   demo: 'https://annamariat.github.io/dessert-chita-demo/',
   // Отзыв кондитера. Пока пусто — блок с отзывом не показывается.

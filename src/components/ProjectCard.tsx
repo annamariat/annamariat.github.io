@@ -48,22 +48,19 @@ export function ProjectCard({ project }: { project: Project }) {
           <span />
           <p>{host(screenUrl)}</p>
         </div>
-        {project.fullImage ? (
-          // длинный скриншот: при наведении страница «прокручивается» внутри рамки
-          <div
-            className={`${styles.screen} ${styles.scrollable}`}
-            style={{ backgroundImage: `url(${project.fullImage})` }}
-            role="img"
-            aria-label={`Скриншот сайта ${project.title}`}
-          />
-        ) : (
-          <div
-            className={styles.screen}
-            style={{ backgroundImage: `url(${project.image})` }}
-            role="img"
-            aria-label={`Скриншот проекта ${project.title}`}
-          />
-        )}
+        {/*
+          Обычная картинка с loading="lazy": браузер скачает её, только когда до карточки
+          почти долистали. Длинный скриншот при наведении «прокручивается» внутри рамки —
+          это делает плавная смена object-position сверху вниз.
+        */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={`${styles.screen} ${project.fullImage ? styles.scrollable : ''}`}
+          src={project.fullImage ?? project.image}
+          alt={`Скриншот проекта ${project.title}`}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       <div className={styles.body}>
