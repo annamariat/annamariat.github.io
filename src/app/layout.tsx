@@ -1,17 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Unbounded, Manrope, JetBrains_Mono } from 'next/font/google';
+import { Manrope, JetBrains_Mono } from 'next/font/google';
 import { SITE_URL } from '@/data/site';
 import { THEME_STORAGE_KEY, THEMES } from '@/data/themes';
 import './globals.scss';
 
 // Шрифты скачиваются при сборке и кладутся рядом с сайтом —
 // посетителю не нужно ходить за ними на Google (а в России это бывает медленно).
-// Все три — «переменные» шрифты: один файл содержит сразу все толщины,
+// Оба основных — «переменные» шрифты: один файл содержит сразу все толщины,
 // поэтому weight не указываем — так файлов меньше и сайт грузится быстрее.
-const display = Unbounded({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-display',
-});
 const body = Manrope({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-body',
@@ -25,11 +21,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' }, // «главный» адрес страницы для поисковиков
-  title: 'Анна · anna.dev — фулстек-разработчица',
+  title: 'anna.dev — фулстек-разработчица',
   description:
-    'Портфолио Анны (anna.dev): React, Next.js, Vue, Node.js. Сайт кондитерской Dessert.Chita, Stellar Burgers, бэкенд на Express и другие проекты.',
+    'anna.dev — портфолио фулстек-разработчицы: React, Next.js, Vue, Node.js. Сайт кондитерской Dessert.Chita, Stellar Burgers, бэкенд на Express и другие проекты.',
   openGraph: {
-    title: 'Анна · anna.dev — фулстек-разработчица',
+    title: 'anna.dev — фулстек-разработчица',
     description: 'React, Next.js, Vue, Node.js. Посмотрите мои работы.',
     type: 'website',
     locale: 'ru_RU',
@@ -54,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="ru"
       data-theme="cosmos"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
