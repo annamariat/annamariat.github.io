@@ -57,6 +57,8 @@
 }
 
 html {
+  // заголовки и ник anna.dev — тем же строгим Manrope, что и текст, только жирнее
+  --font-display: var(--font-body);
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
   // туманности — мягкие цветные пятна поверх тёмного фона
