@@ -56,7 +56,7 @@ export function Header() {
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-      <a href="#top" className={styles.logo} onClick={go} aria-label="Анна Вахрушева, в начало страницы">
+      <a href="#top" className={styles.logo} onClick={go} aria-label="anna.dev — в начало страницы">
         <span className={styles.logoMark} aria-hidden="true" />
         <span>
           anna<span className={styles.logoDot}>.</span>dev

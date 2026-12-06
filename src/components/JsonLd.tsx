@@ -11,6 +11,7 @@ export function JsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
+    alternateName: profile.brand,
     jobTitle: profile.role,
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/anna.webp`,
