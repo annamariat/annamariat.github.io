@@ -25,11 +25,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: '/' }, // «главный» адрес страницы для поисковиков
-  title: 'Анна Вахрушева — фулстек-разработчица',
+  title: 'Анна · anna.dev — фулстек-разработчица',
   description:
-    'Портфолио Анны Вахрушевой: React, Next.js, Vue, Node.js. Сайт кондитерской Dessert.Chita, Stellar Burgers, бэкенд на Express и другие проекты.',
+    'Портфолио Анны (anna.dev): React, Next.js, Vue, Node.js. Сайт кондитерской Dessert.Chita, Stellar Burgers, бэкенд на Express и другие проекты.',
   openGraph: {
-    title: 'Анна Вахрушева — фулстек-разработчица',
+    title: 'Анна · anna.dev — фулстек-разработчица',
     description: 'React, Next.js, Vue, Node.js. Посмотрите мои работы.',
     type: 'website',
     locale: 'ru_RU',

@@ -59,12 +59,12 @@
 
 .word {
   display: block;
-  white-space: nowrap; // не переносить фамилию посередине
+  white-space: nowrap; // не переносить слово посередине
   color: var(--text);
   text-shadow: 0 0 40px var(--glow);
 }
 
-// фамилия переливается от одного акцентного цвета к другому:
+// ник anna.dev переливается от одного акцентного цвета к другому:
 // каждая буква получает свой оттенок (--k от 0 до 1), получается градиент
 .accent .letter {
   color: color-mix(in oklab, var(--accent-2) calc(var(--k) * 100%), var(--accent));

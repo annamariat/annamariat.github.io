@@ -20,7 +20,6 @@ function Letters({ text, start = 0, accent = false }: { text: string; start?: nu
 }
 
 export function Hero() {
-  const [first, last] = profile.name.split(' ');
 
   return (
     <section className={styles.hero} id="top">
@@ -31,9 +30,9 @@ export function Hero() {
         </p>
 
         <h1 className={styles.title}>
-          <span className="visually-hidden">{profile.name}</span>
-          <Letters text={first} />
-          <Letters text={last} start={first.length} accent />
+          <span className="visually-hidden">{profile.name}, {profile.brand}</span>
+          <Letters text={profile.name} />
+          <Letters text={profile.brand} start={profile.name.length} accent />
         </h1>
 
         <p className={styles.role}>
