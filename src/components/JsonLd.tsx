@@ -1,4 +1,4 @@
-import { profile } from '@/data/profile';
+import { education, profile } from '@/data/profile';
 import { SITE_URL } from '@/data/site';
 
 /**
@@ -13,6 +13,7 @@ export function JsonLd() {
     name: profile.name,
     alternateName: profile.brand,
     jobTitle: profile.role,
+    alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.place })),
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/anna.webp`,
     email: `mailto:${profile.email}`,

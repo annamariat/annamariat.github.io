@@ -1,4 +1,4 @@
-import { about, journey, stats } from '@/data/profile';
+import { about, education, journey, stats } from '@/data/profile';
 import { Counter } from './Counter';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -25,14 +25,34 @@ export function About() {
           ))}
         </div>
 
-        <ul className={styles.stats}>
-          {stats.map((s, i) => (
-            <Reveal as="li" key={s.label} className={styles.stat} delay={i * 0.08}>
-              <Counter value={s.value} className={styles.value} />
-              <span className={styles.statLabel}>{s.label}</span>
-            </Reveal>
-          ))}
-        </ul>
+        <div className={styles.side}>
+          <ul className={styles.stats}>
+            {stats.map((s, i) => (
+              <Reveal as="li" key={s.label} className={styles.stat} delay={i * 0.08}>
+                <Counter value={s.value} className={styles.value} />
+                <span className={styles.statLabel}>{s.label}</span>
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className={styles.edu} delay={0.2}>
+            <p className={styles.eduLabel}>
+              <span aria-hidden="true">🎓</span> Образование
+            </p>
+            <ul className={styles.eduList}>
+              {education.map((e) => (
+                <li key={e.place} className={e.main ? styles.eduMain : undefined}>
+                  <div className={styles.eduHead}>
+                    <strong>{e.place}</strong>
+                    <span className={styles.eduYears}>{e.years}</span>
+                  </div>
+                  <p className={styles.eduCourse}>{e.course}</p>
+                  {e.text && <p className={styles.eduText}>{e.text}</p>}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
 
       <h3 className={styles.journeyTitle}>Мой путь — как созвездие: каждая звезда — новый шаг</h3>
