@@ -107,7 +107,7 @@ export function Services() {
       </ul>
 
       <Reveal className={styles.cta}>
-        <p>Расскажите о задаче — назову точную цену и сроки.</p>
+        <p>Есть идея, даже самая смелая? Расскажите — я найду, как её воплотить, и назову точную цену и сроки.</p>
         <WarpLink href="#contacts" className={styles.ctaButton} magnetic>
           Обсудить проект <span aria-hidden="true">→</span>
         </WarpLink>
