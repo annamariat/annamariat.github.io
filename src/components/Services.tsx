@@ -1,4 +1,4 @@
-import { extraServices, included, priceNotes, prices, process, services } from '@/data/services';
+import { care, extraServices, included, priceNotes, prices, process, services } from '@/data/services';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 import { WarpLink } from './WarpLink';
@@ -53,13 +53,21 @@ export function Services() {
       <h3 className={styles.processTitle}>Сколько стоит</h3>
       <div className={styles.prices}>
         {prices.map((p, i) => (
-          <Reveal as="article" key={p.title} className={styles.priceCard} delay={i * 0.1}>
-            <h4 className={styles.priceTitle}>{p.title}</h4>
-            <p className={styles.priceSubtitle}>{p.subtitle}</p>
-            <p className={styles.price}>
-              {p.price}
-              {p.period && <span className={styles.period}>{p.period}</span>}
-            </p>
+          <Reveal
+            as="article"
+            key={p.title}
+            className={p.wide ? `${styles.priceCard} ${styles.priceWide}` : styles.priceCard}
+            delay={i * 0.1}
+          >
+            <div>
+              <h4 className={styles.priceTitle}>{p.title}</h4>
+              <p className={styles.priceSubtitle}>{p.subtitle}</p>
+              <p className={styles.price}>
+                {p.price}
+                {p.period && <span className={styles.period}>{p.period}</span>}
+              </p>
+              <p className={styles.term}>{p.meta}</p>
+            </div>
             <ul className={styles.points}>
               {p.points.map((point) => (
                 <li key={point}>{point}</li>
@@ -82,6 +90,21 @@ export function Services() {
           ))}
         </ul>
       </Reveal>
+
+      <h3 className={styles.processTitle}>Со мной спокойно</h3>
+      <ul className={styles.care}>
+        {care.map((c, i) => (
+          <Reveal as="li" key={c.title} className={styles.careItem} delay={i * 0.08}>
+            <span className={styles.careIcon} aria-hidden="true">
+              {c.icon}
+            </span>
+            <div>
+              <h4 className={styles.careTitle}>{c.title}</h4>
+              <p className={styles.careText}>{c.text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </ul>
 
       <Reveal className={styles.cta}>
         <p>Расскажите о задаче — назову точную цену и сроки.</p>
