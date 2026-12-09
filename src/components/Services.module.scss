@@ -191,8 +191,6 @@
 
 .price {
   margin-top: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
   font-family: var(--font-display), sans-serif;
   font-size: clamp(26px, 2.4vw, 30px);
   font-weight: 800;
@@ -207,6 +205,83 @@
 .period {
   font-size: 17px;
   font-weight: 600;
+}
+
+.term {
+  margin-top: 4px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+// широкая карточка «Обновление сайта» — во всю ширину под остальными
+.priceWide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  column-gap: 40px;
+  align-items: center;
+
+  .term {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .points {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0;
+  }
+}
+
+// ===== Со мной спокойно =====
+
+.care {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.careItem {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+}
+
+.careIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-size: 22px;
+}
+
+.careTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.careText {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
 .priceNotes {
@@ -272,7 +347,8 @@
 }
 
 @media (max-width: 1100px) {
-  .prices {
+  .prices,
+  .care {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -284,6 +360,21 @@
 
   .included .points {
     grid-template-columns: 1fr;
+  }
+
+  .priceWide {
+    display: flex;
+    align-items: stretch;
+
+    .term {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .points {
+      grid-template-columns: 1fr;
+      margin-top: 20px;
+    }
   }
 
   .process {
@@ -298,7 +389,8 @@
 
 @media (max-width: 520px) {
   .process,
-  .prices {
+  .prices,
+  .care {
     grid-template-columns: 1fr;
   }
 }
