@@ -1,4 +1,4 @@
-import { extraServices, process, services } from '@/data/services';
+import { extraServices, included, priceNotes, prices, process, services } from '@/data/services';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 import { WarpLink } from './WarpLink';
@@ -50,8 +50,41 @@ export function Services() {
         ))}
       </ol>
 
+      <h3 className={styles.processTitle}>Сколько стоит</h3>
+      <div className={styles.prices}>
+        {prices.map((p, i) => (
+          <Reveal as="article" key={p.title} className={styles.priceCard} delay={i * 0.1}>
+            <h4 className={styles.priceTitle}>{p.title}</h4>
+            <p className={styles.priceSubtitle}>{p.subtitle}</p>
+            <p className={styles.price}>
+              {p.price}
+              {p.period && <span className={styles.period}>{p.period}</span>}
+            </p>
+            <ul className={styles.points}>
+              {p.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className={styles.priceNotes}>
+        {priceNotes.map((note) => (
+          <p key={note}>{note}</p>
+        ))}
+      </Reveal>
+
+      <Reveal className={styles.included}>
+        <h4 className={styles.includedTitle}>В каждый сайт уже входит — чтобы его находили и он приносил заказы</h4>
+        <ul className={styles.points}>
+          {included.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </Reveal>
+
       <Reveal className={styles.cta}>
-        <p>Есть идея или задача? Расскажите — отвечу и предложу решение.</p>
+        <p>Расскажите о задаче — назову точную цену и сроки.</p>
         <WarpLink href="#contacts" className={styles.ctaButton} magnetic>
           Обсудить проект <span aria-hidden="true">→</span>
         </WarpLink>
