@@ -19,6 +19,11 @@
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
+
+  // на телефоне размытия нет (см. globals.scss) — делаем шапку почти непрозрачной
+  @media (pointer: coarse) {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
 }
 
 .logo {

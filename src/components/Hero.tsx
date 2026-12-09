@@ -75,7 +75,9 @@ export function Hero() {
           ))}
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.photo} src={profile.photo} alt="" width={400} height={400} />
+        {/* фото на первом экране — просим браузер скачать его в первую очередь */}
+        <img className={styles.photo} src={profile.photo} alt="" width={400} height={400} fetchPriority="high" />
+
       </div>
 
       <WarpLink href="#about" className={styles.scrollHint}>
