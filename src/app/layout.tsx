@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import { SITE_URL } from '@/data/site';
-import { THEME_STORAGE_KEY, THEMES } from '@/data/themes';
 import './globals.scss';
 
 // Шрифты скачиваются при сборке и кладутся рядом с сайтом —
 // посетителю не нужно ходить за ними на Google (а в России это бывает медленно).
 // Оба основных — «переменные» шрифты: один файл содержит сразу все толщины,
 // поэтому weight не указываем — так файлов меньше и сайт грузится быстрее.
-const body = Manrope({
+// Inter — строгий деловой шрифт без засечек, хорошо читается и на телефоне
+const body = Inter({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-body',
 });
@@ -39,23 +39,9 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-// Тема сохраняется в localStorage. Этот крошечный скрипт срабатывает ДО отрисовки,
-// чтобы страница не «мигала» темой по умолчанию (см. docs/app/guides/preventing-flash-before-hydration.md).
-const themeScript = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(${JSON.stringify(
-  THEMES.map((t) => t.id),
-)}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="ru"
-      data-theme="cosmos"
-      className={`${body.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="ru" className={`${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

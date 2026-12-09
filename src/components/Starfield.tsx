@@ -47,8 +47,6 @@ export function Starfield() {
       starRgb = getComputedStyle(document.documentElement).getPropertyValue('--star').trim() || starRgb;
     };
     readColor();
-    const themeObserver = new MutationObserver(readColor);
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     const makeStar = (z = Math.random()): Star => ({
       x: (Math.random() - 0.5) * 2,
@@ -175,7 +173,6 @@ export function Starfield() {
     window.addEventListener(WARP_EVENT, onWarp);
     return () => {
       cancelAnimationFrame(frame);
-      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener(WARP_EVENT, onWarp);

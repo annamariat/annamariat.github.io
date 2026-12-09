@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { triggerWarp } from './Starfield';
-import { ThemeSwitcher } from './ThemeSwitcher';
 import styles from './Header.module.scss';
 
 const links = [
@@ -77,7 +76,6 @@ export function Header() {
       </nav>
 
       <div className={styles.side}>
-        <ThemeSwitcher />
         <button
           type="button"
           className={styles.burger}
