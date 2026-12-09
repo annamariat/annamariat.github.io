@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Golos_Text, JetBrains_Mono } from 'next/font/google';
 import { SITE_URL } from '@/data/site';
 import './globals.scss';
 
@@ -7,8 +7,8 @@ import './globals.scss';
 // посетителю не нужно ходить за ними на Google (а в России это бывает медленно).
 // Оба основных — «переменные» шрифты: один файл содержит сразу все толщины,
 // поэтому weight не указываем — так файлов меньше и сайт грузится быстрее.
-// Inter — строгий деловой шрифт без засечек, хорошо читается и на телефоне
-const body = Inter({
+// Golos Text — строгий деловой шрифт, сделан в России специально для русского текста
+const body = Golos_Text({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-body',
 });
