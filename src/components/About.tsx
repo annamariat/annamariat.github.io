@@ -1,4 +1,4 @@
-import { about, education, journey, stats } from '@/data/profile';
+import { about, journey, stats } from '@/data/profile';
 import { Counter } from './Counter';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -34,24 +34,6 @@ export function About() {
               </Reveal>
             ))}
           </ul>
-
-          <Reveal className={styles.edu} delay={0.2}>
-            <p className={styles.eduLabel}>
-              <span aria-hidden="true">🎓</span> Образование
-            </p>
-            <ul className={styles.eduList}>
-              {education.map((e) => (
-                <li key={e.place} className={e.main ? styles.eduMain : undefined}>
-                  <div className={styles.eduHead}>
-                    <strong>{e.place}</strong>
-                    <span className={styles.eduYears}>{e.years}</span>
-                  </div>
-                  <p className={styles.eduCourse}>{e.course}</p>
-                  {e.text && <p className={styles.eduText}>{e.text}</p>}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
       </div>
 
