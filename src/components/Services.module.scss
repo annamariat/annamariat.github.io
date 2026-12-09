@@ -164,6 +164,80 @@
   font-size: 15px;
 }
 
+// ===== Сколько стоит =====
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.priceCard {
+  @extend .card;
+  padding: clamp(24px, 2.4vw, 30px);
+}
+
+.priceTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.priceSubtitle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.price {
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(26px, 2.4vw, 30px);
+  font-weight: 800;
+  white-space: nowrap;
+  // сумма светится фирменным градиентом
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.period {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.priceNotes {
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.included {
+  margin-top: 40px;
+  padding: clamp(24px, 3vw, 34px) clamp(24px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+
+  .points {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+}
+
+.includedTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 600;
+}
+
 .cta {
   display: flex;
   flex-wrap: wrap;
@@ -197,8 +271,18 @@
   transition: translate 0.2s ease-out;
 }
 
+@media (max-width: 1100px) {
+  .prices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 960px) {
   .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .included .points {
     grid-template-columns: 1fr;
   }
 
@@ -213,7 +297,8 @@
 }
 
 @media (max-width: 520px) {
-  .process {
+  .process,
+  .prices {
     grid-template-columns: 1fr;
   }
 }
