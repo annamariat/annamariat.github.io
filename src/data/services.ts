@@ -180,7 +180,10 @@ export const caseStudy = {
     { src: '/projects/chita-catalog.webp', alt: 'Каталог Dessert.Chita на телефоне' },
   ],
   demo: 'https://annamariat.github.io/dessert-chita-demo/',
-  // Отзыв кондитера. Пока пусто — блок с отзывом не показывается.
-  // Вставлять только настоящий отзыв!
-  review: null as null | { text: string; author: string },
+  // Настоящий отзыв заказчицы — её слова из переписки, только без приветствия.
+  // Вставлять только настоящие отзывы!
+  review: {
+    text: 'Я посмотрела сайт, слушай, так прикольно всё 😍 Мне прям очень понравилось ☺️ Ты большая молодец!',
+    author: 'Олеся, кондитерская Dessert.Chita',
+  } as null | { text: string; author: string },
 };

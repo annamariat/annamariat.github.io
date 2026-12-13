@@ -192,6 +192,16 @@
   }
 }
 
+// подпись над отзывом — мелким моноширинным шрифтом, как метки разделов
+.review p.reviewLabel {
+  margin-bottom: 14px;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
