@@ -70,6 +70,9 @@ export function CaseStudy() {
       {review && (
         <Reveal>
           <blockquote className={styles.review}>
+            <p className={styles.reviewLabel}>
+              <span aria-hidden="true">💬</span> Отзыв заказчицы
+            </p>
             <p>«{review.text}»</p>
             <footer>— {review.author}</footer>
           </blockquote>
