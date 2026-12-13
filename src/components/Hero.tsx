@@ -44,8 +44,8 @@ export function Hero() {
             Смотреть работы
             <span aria-hidden="true">→</span>
           </WarpLink>
-          <WarpLink href="#contacts" className={styles.secondary} magnetic>
-            Связаться
+          <WarpLink href="#services" className={styles.secondary} magnetic>
+            Обсудить проект
           </WarpLink>
         </div>
       </div>

@@ -24,7 +24,7 @@ export function Contacts() {
         <div className={styles.planet} aria-hidden="true" />
         <p className={styles.label}>07 · Контакты</p>
         <h2 id="contacts-title" className={styles.title}>
-          Давайте построим <em>что-то большое</em>
+          Давайте построим <em><span style={{ whiteSpace: 'nowrap' }}>что-то</span> большое</em>
         </h2>
         <p className={styles.text}>
           Ищу команду, где смогу расти и приносить пользу, и беру проекты на заказ. Напишите — отвечу быстро.
