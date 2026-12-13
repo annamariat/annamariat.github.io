@@ -11,7 +11,7 @@ export const profile = {
   tagline:
     'Создаю интерфейсы, которые хочется трогать, и серверы, которым можно доверять. React, Next.js, Vue, Node.js.',
   github: 'https://github.com/annamariat',
-  email: 'Leravalera71288@yandex.ru',
+  email: 'annadev.studio@yandex.ru',
   // Ник в Telegram без «@». Пока пусто — кнопка Telegram не показывается.
   telegram: 'AnnalunaMariaT',
   // Ссылка на профиль в мессенджере MAX (работает в России без VPN). Пока пусто — кнопка не показывается.
