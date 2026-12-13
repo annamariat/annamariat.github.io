@@ -68,11 +68,11 @@ export const journey = [
   },
   {
     title: 'Nest.js и Docker',
-    text: 'Спринты 16–18: бэкенд кинотеатра FILM! — от MongoDB к PostgreSQL, транзакции, логи, Docker, nginx и публикация.',
+    text: 'Бэкенд кинотеатра FILM! — от MongoDB к PostgreSQL, транзакции, логи, Docker, nginx и публикация.',
   },
   {
     title: 'Безопасность',
-    text: 'Спринт 19: аудит «Веб-ларька» — закрыла 10 видов уязвимостей, от XSS и CSRF до NoSQL-инъекций и DDoS.',
+    text: 'Аудит «Веб-ларька» — закрыла 10 видов уязвимостей, от XSS и CSRF до NoSQL-инъекций и DDoS.',
   },
 ];
 
