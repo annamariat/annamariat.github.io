@@ -53,11 +53,6 @@ export function Contacts() {
           <a className={styles.secondary} href={profile.github} target="_blank" rel="noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
-          {profile.fl && (
-            <a className={styles.secondary} href={profile.fl} target="_blank" rel="noreferrer">
-              Профиль на FL.ru <span aria-hidden="true">↗</span>
-            </a>
-          )}
         </div>
       </Reveal>
     </section>

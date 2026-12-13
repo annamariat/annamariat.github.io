@@ -11,8 +11,6 @@ export const profile = {
   tagline:
     'Создаю интерфейсы, которые хочется трогать, и серверы, которым можно доверять. React, Next.js, Vue, Node.js.',
   github: 'https://github.com/annamariat',
-  // Профиль на фриланс-бирже FL.ru: портфолио и отзывы заказчиков. Пусто — кнопка не показывается.
-  fl: 'https://www.fl.ru/users/annadevstudio/portfolio/',
   email: 'annadev.studio@yandex.ru',
   // Ник в Telegram без «@». Пока пусто — кнопка Telegram не показывается.
   telegram: 'AnnalunaMariaT',
