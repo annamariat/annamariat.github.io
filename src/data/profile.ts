@@ -22,15 +22,15 @@ export const profile = {
 
 export const about = [
   'По образованию я юрист: окончила ЗабГУ по специальности «таможенное право». Однажды мне стало по-настоящему интересно, как устроен мир программирования изнутри, и это любопытство превратилось в профессию: в 2024–2025 годах я прошла курс «Фулстек-разработчик» в Яндекс Практикуме.',
-  'Я прошла путь от первой вёрстки до своего React-компонента в виде библиотеки, бэкенда с JWT-авторизацией и сайта для настоящего заказчика. Люблю продумывать архитектуру заранее и рисовать UML-схемы: для меня это творческий процесс.',
+  'Я прошла путь от первой вёрстки до своего React-компонента в виде библиотеки, бэкенда с JWT-авторизацией, сервера на Nest.js с PostgreSQL и Docker, аудита безопасности и сайта для настоящего заказчика. Люблю продумывать архитектуру заранее и рисовать UML-схемы: для меня это творческий процесс.',
   'Юридическое прошлое научило меня внимательности к деталям и требованиям. Поэтому я пишу тесты, проверяю данные на сервере и не оставляю «потом поправлю».',
 ];
 
 export const stats = [
-  { value: '17', label: 'публичных проектов на GitHub' },
+  { value: '20', label: 'публичных проектов на GitHub' },
   { value: '3', label: 'фреймворка: React, Vue, Next.js' },
   { value: '1', label: 'реальный заказчик — кондитерская из Читы' },
-  { value: '69', label: 'автотестов в бэкенде и Vue-проекте' },
+  { value: '137', label: 'автотестов в моих проектах' },
 ];
 
 export const journey = [
@@ -60,11 +60,19 @@ export const journey = [
   },
   {
     title: 'Бэкенд',
-    text: 'Node.js, Express и MongoDB: REST API, JWT с ротацией refresh-токена, роли, защита от перебора паролей.',
+    text: 'Node.js, Express и MongoDB: REST API, JWT с ротацией refresh-токена, роли, защита от перебора паролей. Блог «Когда я вырасту» с модерацией и приглашениями.',
   },
   {
     title: 'Первый заказчик',
     text: 'Сайт домашней кондитерской Dessert.Chita на Next.js 16: от идеи и дизайна до автотестов в трёх браузерах.',
+  },
+  {
+    title: 'Nest.js и Docker',
+    text: 'Спринты 16–18: бэкенд кинотеатра FILM! — от MongoDB к PostgreSQL, транзакции, логи, Docker, nginx и публикация.',
+  },
+  {
+    title: 'Безопасность',
+    text: 'Спринт 19: аудит «Веб-ларька» — закрыла 10 видов уязвимостей, от XSS и CSRF до NoSQL-инъекций и DDoS.',
   },
 ];
 
@@ -75,7 +83,7 @@ export const skills = [
   },
   {
     group: 'Бэкенд',
-    items: ['Node.js', 'Express', 'MongoDB / Mongoose', 'REST API', 'JWT и refresh-токены', 'bcrypt, helmet, rate-limit', 'Валидация: Joi, zod'],
+    items: ['Node.js', 'Express', 'Nest.js', 'MongoDB / Mongoose', 'PostgreSQL / TypeORM', 'REST API', 'JWT и refresh-токены', 'Защита от XSS, CSRF, инъекций', 'bcrypt, helmet, rate-limit', 'Валидация: Joi, zod, class-validator'],
   },
   {
     group: 'Тесты и качество',
@@ -83,7 +91,7 @@ export const skills = [
   },
   {
     group: 'Инструменты',
-    items: ['Git и GitHub', 'GitHub Actions', 'Vite', 'Webpack', 'GitHub Pages, Render', 'Figma', 'UML (draw.io)', 'Яндекс Метрика'],
+    items: ['Git и GitHub', 'GitHub Actions', 'Vite', 'Webpack', 'Docker, Docker Compose', 'nginx', 'GitHub Pages, Render', 'Figma', 'UML (draw.io)', 'Яндекс Метрика'],
   },
 ];
 
