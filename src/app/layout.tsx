@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Golos_Text, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@/components/Analytics';
 import { SITE_URL } from '@/data/site';
 import './globals.scss';
 
@@ -42,7 +43,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={`${body.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
