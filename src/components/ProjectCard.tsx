@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Project } from '@/data/projects';
+import { GOALS } from '@/lib/metrika';
 import styles from './Projects.module.scss';
 
 function host(url: string) {
@@ -82,12 +83,12 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div className={styles.links}>
           {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer" className={styles.demo}>
+            <a href={project.demo} target="_blank" rel="noreferrer" className={styles.demo} data-goal={GOALS.demo} data-goal-project={project.title}>
               Открыть демо<span className="visually-hidden"> проекта {project.title}</span> <span aria-hidden="true">↗</span>
             </a>
           )}
           {project.code && (
-            <a href={project.code} target="_blank" rel="noreferrer" className={styles.code}>
+            <a href={project.code} target="_blank" rel="noreferrer" className={styles.code} data-goal={GOALS.code} data-goal-project={project.title}>
               Код на GitHub<span className="visually-hidden"> проекта {project.title}</span> <span aria-hidden="true">↗</span>
             </a>
           )}

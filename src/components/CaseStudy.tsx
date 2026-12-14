@@ -1,4 +1,5 @@
 import { caseStudy } from '@/data/services';
+import { GOALS } from '@/lib/metrika';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 import styles from './CaseStudy.module.scss';
@@ -60,7 +61,7 @@ export function CaseStudy() {
                 <li key={r}>{r}</li>
               ))}
             </ul>
-            <a className={styles.demo} href={demo} target="_blank" rel="noreferrer">
+            <a className={styles.demo} href={demo} target="_blank" rel="noreferrer" data-goal={GOALS.demo} data-goal-project="Dessert.Chita — кейс">
               Попробовать конструктор <span aria-hidden="true">↗</span>
             </a>
           </Reveal>

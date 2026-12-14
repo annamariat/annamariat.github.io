@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { profile } from '@/data/profile';
+import { GOALS, reachGoal } from '@/lib/metrika';
 import { Reveal } from './Reveal';
 import styles from './Contacts.module.scss';
 
@@ -33,6 +34,7 @@ export function Contacts() {
       ok = copyFallback(profile.email);
     }
     if (ok) {
+      reachGoal(GOALS.copyEmail);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } else {
@@ -54,19 +56,19 @@ export function Contacts() {
 
         <div className={styles.links}>
           {profile.telegram && (
-            <a className={styles.primary} href={`https://t.me/${profile.telegram}`} target="_blank" rel="noreferrer">
+            <a className={styles.primary} href={`https://t.me/${profile.telegram}`} target="_blank" rel="noreferrer" data-goal={GOALS.telegram}>
               Написать в Telegram <span aria-hidden="true">↗</span>
             </a>
           )}
           {profile.max && (
-            <a className={styles.max} href={profile.max} target="_blank" rel="noreferrer">
+            <a className={styles.max} href={profile.max} target="_blank" rel="noreferrer" data-goal={GOALS.max}>
               <span className={styles.maxLogo} aria-hidden="true">
                 M
               </span>
               Написать в MAX <span aria-hidden="true">↗</span>
             </a>
           )}
-          <a className={profile.telegram ? styles.secondary : styles.primary} href={`mailto:${profile.email}`}>
+          <a className={profile.telegram ? styles.secondary : styles.primary} href={`mailto:${profile.email}`} data-goal={GOALS.email}>
             Написать на почту
           </a>
           <button type="button" className={styles.secondary} onClick={copyEmail}>
@@ -75,7 +77,7 @@ export function Contacts() {
           <p className={styles.hint}>
             Если почта не открылась — нажмите на адрес, он скопируется, и вставьте его в своё письмо.
           </p>
-          <a className={styles.secondary} href={profile.github} target="_blank" rel="noreferrer">
+          <a className={styles.secondary} href={profile.github} target="_blank" rel="noreferrer" data-goal={GOALS.github}>
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>

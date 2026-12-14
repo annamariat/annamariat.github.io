@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '@/data/profile';
+import { GOALS } from '@/lib/metrika';
 import styles from './FloatingContact.module.scss';
 
 /**
@@ -67,10 +68,11 @@ export function FloatingContact() {
       label: 'Telegram',
       icon: '✈',
       className: styles.telegram,
+      goal: GOALS.telegram,
     },
-    profile.max && { href: profile.max, label: 'MAX', icon: 'M', className: styles.max },
-    { href: `mailto:${profile.email}`, label: 'Почта', icon: '@', className: styles.mail },
-  ].filter(Boolean) as { href: string; label: string; icon: string; className: string }[];
+    profile.max && { href: profile.max, label: 'MAX', icon: 'M', className: styles.max, goal: GOALS.max },
+    { href: `mailto:${profile.email}`, label: 'Почта', icon: '@', className: styles.mail, goal: GOALS.email },
+  ].filter(Boolean) as { href: string; label: string; icon: string; className: string; goal: string }[];
 
   return (
     <div ref={rootRef} className={`${styles.root} ${visible ? styles.visible : ''}`} inert={!visible}>
@@ -82,6 +84,7 @@ export function FloatingContact() {
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel="noreferrer"
               className={styles.item}
+              data-goal={link.goal}
               onClick={() => setOpen(false)}
             >
               <span className={`${styles.itemIcon} ${link.className}`} aria-hidden="true">

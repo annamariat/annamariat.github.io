@@ -1,0 +1,45 @@
+// Страница политики: спокойный текст для чтения, без космических эффектов
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px clamp(20px, 5vw, 40px) 80px;
+  line-height: 1.65;
+  color: var(--text);
+
+  h2 {
+    margin: 36px 0 12px;
+    font-size: 22px;
+  }
+
+  p,
+  li {
+    color: var(--muted);
+  }
+
+  ul {
+    padding-left: 22px;
+  }
+
+  a {
+    color: var(--accent);
+  }
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+}
+
+.updated {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+}
