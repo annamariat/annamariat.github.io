@@ -8,12 +8,34 @@ import styles from './Contacts.module.scss';
 export function Contacts() {
   const [copied, setCopied] = useState(false);
 
+  // Встроенные браузеры мессенджеров часто не открывают mailto: и блокируют
+  // Clipboard API, поэтому есть запасной способ копирования через textarea.
+  const copyFallback = (text: string) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(area);
+    return ok;
+  };
+
   const copyEmail = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      ok = true;
     } catch {
+      ok = copyFallback(profile.email);
+    }
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } else {
       window.location.href = `mailto:${profile.email}`;
     }
   };
@@ -48,8 +70,11 @@ export function Contacts() {
             Написать на почту
           </a>
           <button type="button" className={styles.secondary} onClick={copyEmail}>
-            <span aria-live="polite">{copied ? 'Скопировано ✓' : profile.email}</span>
+            <span aria-live="polite">{copied ? 'Адрес скопирован ✓' : profile.email}</span>
           </button>
+          <p className={styles.hint}>
+            Если почта не открылась — нажмите на адрес, он скопируется, и вставьте его в своё письмо.
+          </p>
           <a className={styles.secondary} href={profile.github} target="_blank" rel="noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
