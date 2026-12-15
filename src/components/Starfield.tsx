@@ -31,6 +31,20 @@ export function Starfield() {
     if (!canvas || !ctx) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Слабое устройство: телефон/планшет, мало ядер процессора или мало памяти.
+    // Для него рисуем меньше звёзд и 30 кадров в секунду вместо 60 — глазу почти не заметно,
+    // а телефону вдвое легче.
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const weak =
+      window.matchMedia('(pointer: coarse)').matches ||
+      (navigator.hardwareConcurrency || 8) <= 4 ||
+      (nav.deviceMemory || 8) <= 4;
+    // доля звёзд: 1 — все; уменьшается сама, если устройство не успевает
+    let quality = weak ? 0.35 : 1;
+    let slowFrames = 0;
+    let lastFrame = 0;
+    // небо «замерло»: даже минимум звёзд устройству тяжело — оставляем неподвижную картинку
+    let frozen = false;
     let width = 0;
     let height = 0;
     let stars: Star[] = [];
@@ -58,7 +72,7 @@ export function Starfield() {
     });
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, weak ? 1.5 : 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
@@ -66,7 +80,7 @@ export function Starfield() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(700, Math.round((width * height) / 3200));
+      const count = Math.max(60, Math.round(Math.min(700, (width * height) / 3200) * quality));
       stars = Array.from({ length: count }, () => makeStar());
     };
 
@@ -78,6 +92,24 @@ export function Starfield() {
     };
 
     const draw = (now: number) => {
+      if (frozen) return;
+      if (!reduceMotion) frame = requestAnimationFrame(draw);
+      const delta = now - lastFrame;
+      // на слабом устройстве пропускаем каждый второй кадр (~30 кадров в секунду)
+      if (weak && delta < 30) return;
+      lastFrame = now;
+      // Сторож скорости: если кадры подряд рисуются дольше 40 мс (телефон «задыхается»),
+      // убираем половину звёзд. Так небо само подстраивается под любое устройство.
+      if (delta > 40 && delta < 500) slowFrames++;
+      else slowFrames = Math.max(0, slowFrames - 1);
+      if (slowFrames > 20 && stars.length > 60) {
+        quality /= 2;
+        stars = stars.slice(0, Math.max(60, Math.floor(stars.length / 2)));
+        slowFrames = 0;
+      } else if (slowFrames > 20) {
+        frozen = true; // этот кадр дорисуется, следующих не будет
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       // плавно разгоняемся до прыжка и так же плавно тормозим
@@ -115,9 +147,14 @@ export function Starfield() {
           ctx.stroke();
         } else {
           ctx.fillStyle = `rgba(${starRgb}, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, size, 0, Math.PI * 2);
-          ctx.fill();
+          if (size < 1.4) {
+            // крошечная звезда — квадратик неотличим от кружка, а рисуется в разы быстрее
+            ctx.fillRect(sx - size, sy - size, size * 2, size * 2);
+          } else {
+            ctx.beginPath();
+            ctx.arc(sx, sy, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
       }
 
@@ -151,7 +188,6 @@ export function Starfield() {
         }
       }
 
-      if (!reduceMotion) frame = requestAnimationFrame(draw);
     };
 
     const onPointer = (e: PointerEvent) => {
@@ -165,14 +201,25 @@ export function Starfield() {
 
     resize();
     // при открытии сайта — короткий прыжок «из гиперпространства»
-    if (!reduceMotion) warpUntil = performance.now() + 700;
-    frame = requestAnimationFrame(draw);
+    // (на слабом устройстве без него: вытянутые в линии звёзды рисуются дольше всего)
+    if (!reduceMotion && !weak) warpUntil = performance.now() + 700;
+    // На слабом устройстве зажигаем небо, когда браузер освободится после загрузки:
+    // сначала человек видит текст и может нажимать кнопки, а звёзды — следом.
+    let idle = 0;
+    const start = () => {
+      frame = requestAnimationFrame(draw);
+    };
+    if (weak && 'requestIdleCallback' in window) idle = window.requestIdleCallback(start, { timeout: 2500 });
+    else if (weak) idle = window.setTimeout(start, 1200);
+    else start();
 
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onPointer);
     window.addEventListener(WARP_EVENT, onWarp);
     return () => {
       cancelAnimationFrame(frame);
+      if (idle && 'cancelIdleCallback' in window) window.cancelIdleCallback(idle);
+      clearTimeout(idle);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener(WARP_EVENT, onWarp);

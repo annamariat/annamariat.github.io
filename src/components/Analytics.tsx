@@ -9,7 +9,7 @@ import {
   METRIKA_MODE,
   METRIKA_WEBVISOR,
 } from '@/data/site';
-import { reachGoal, type Goal } from '@/lib/metrika';
+import { flushGoals, reachGoal, type Goal } from '@/lib/metrika';
 import styles from './Analytics.module.scss';
 
 type Choice = 'yes' | 'no' | null;
@@ -31,13 +31,32 @@ ym(${METRIKA_ID}, "init", ${JSON.stringify({
 
 /**
  * Статистика посещений и плашка о ней.
- * Метрика подключается через next/script (strategy="afterInteractive" —
- * после того как страница ожила, чтобы не тормозить первый экран).
+ * Метрика подключается через next/script, но не сразу: скрипт Яндекса тяжёлый,
+ * и на слабом телефоне он на несколько секунд «занимал» процессор как раз тогда,
+ * когда человек впервые смотрит на сайт. Поэтому ждём первого действия посетителя
+ * (прокрутка, касание, клик, клавиша) или 4 секунды — что случится раньше.
  * Если посетитель отказался — скрипт не загружается вовсе.
  */
 export function Analytics() {
   // undefined — ещё не прочитали localStorage (так при сборке и в первый миг в браузере)
   const [choice, setChoice] = useState<Choice | undefined>(undefined);
+  // true — пора загружать Метрику (посетитель что-то сделал или прошло 4 секунды)
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+    const go = () => {
+      setReady(true);
+      events.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(timer);
+    };
+    const timer = setTimeout(go, 4000);
+    events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+    return () => {
+      clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, go));
+    };
+  }, []);
 
   useEffect(() => {
     let saved: Choice = null;
@@ -63,6 +82,14 @@ export function Analytics() {
     return () => document.removeEventListener('click', onClick, true);
   }, []);
 
+  const load = ready && (choice === 'yes' || (METRIKA_MODE === 'notice' && choice === null));
+
+  // Код счётчика выполняется сразу при вставке (это встроенный скрипт), поэтому
+  // к этому моменту ym уже есть — отправляем цели, накопленные до загрузки.
+  useEffect(() => {
+    if (load) flushGoals();
+  }, [load]);
+
   if (!METRIKA_ID) return null;
 
   const save = (value: 'yes' | 'no') => {
@@ -75,8 +102,6 @@ export function Analytics() {
     }
     setChoice(value);
   };
-
-  const load = choice === 'yes' || (METRIKA_MODE === 'notice' && choice === null);
 
   return (
     <>

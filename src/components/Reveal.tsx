@@ -18,6 +18,8 @@ export function Reveal({ children, as: Tag = 'div', className = '', delay = 0 }:
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // отмечаем: скрипты сайта запустились (см. страховку в layout.tsx)
+    document.documentElement.setAttribute('data-ready', '');
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(

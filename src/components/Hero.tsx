@@ -74,10 +74,19 @@ export function Hero() {
             </span>
           ))}
         </div>
+        {/* фото на первом экране — просим браузер скачать его в первую очередь;
+            на телефоне фото маленькое — браузер сам возьмёт лёгкую версию 400×400 вместо 600×600 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {/* фото на первом экране — просим браузер скачать его в первую очередь */}
-        <img className={styles.photo} src={profile.photo} alt="" width={400} height={400} fetchPriority="high" />
-
+        <img
+          className={styles.photo}
+          src={profile.photo}
+          srcSet="/anna-400.webp 400w, /anna.webp 600w"
+          sizes="(max-width: 900px) min(184px, 40vw), min(258px, 19vw)"
+          alt=""
+          width={400}
+          height={400}
+          fetchPriority="high"
+        />
       </div>
 
       <WarpLink href="#about" className={styles.scrollHint}>

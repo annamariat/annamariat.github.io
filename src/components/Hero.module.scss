@@ -169,6 +169,11 @@
   background: radial-gradient(circle, var(--glow), transparent 70%);
   filter: blur(30px);
   animation: breathe 6s ease-in-out infinite;
+
+  // на телефоне размытие заметно нагружает видеочип, а градиент и так мягкий
+  @media (pointer: coarse) {
+    filter: none;
+  }
 }
 
 .photo {
@@ -311,6 +316,17 @@
     opacity: 0;
     transform: translateY(0.6em) rotate(8deg);
     filter: blur(8px);
+  }
+}
+
+// На телефоне буквы появляются без размытия: размывать каждую букву в каждом кадре
+// тяжело для слабого телефона, а движение и прозрачность выглядят почти так же.
+@media (pointer: coarse) {
+  @keyframes letter-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em) rotate(8deg);
+    }
   }
 }
 
