@@ -9,9 +9,9 @@ export function Footer() {
       <ShareSite />
       <p>© {new Date().getFullYear()} {profile.brand}</p>
       <p>
-        Сайт сделан на Next.js и SCSS ·{' '}
+        Дизайн и код этого сайта — мои: Next.js, SCSS, Canvas ·{' '}
         <a href={profile.sourceCode} target="_blank" rel="noreferrer" data-goal={GOALS.github}>
-          код этого сайта
+          посмотреть код
         </a>{' '}
         · <a href="/privacy/">политика конфиденциальности</a>
       </p>
