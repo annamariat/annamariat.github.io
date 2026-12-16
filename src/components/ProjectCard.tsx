@@ -47,7 +47,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <span />
           <span />
           <span />
-          <p>{host(screenUrl)}</p>
+          <p>{screenUrl ? host(screenUrl) : project.title}</p>
         </div>
         {/*
           Обычная картинка с loading="lazy": браузер скачает её, только когда до карточки
