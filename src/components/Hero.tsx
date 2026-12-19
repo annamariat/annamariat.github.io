@@ -12,7 +12,7 @@ function Letters({ text, start = 0, accent = false }: { text: string; start?: nu
     <span className={`${styles.word} ${accent ? styles.accent : ''}`} aria-hidden="true">
       {[...text].map((ch, i) => (
         <span key={i} className={styles.letter} style={{ '--i': start + i, '--k': i / Math.max(1, text.length - 1) } as React.CSSProperties}>
-          {ch}
+          {ch === " " ? "\u00A0" : ch}
         </span>
       ))}
     </span>
@@ -30,8 +30,8 @@ export function Hero() {
         </p>
 
         <h1 className={styles.title}>
-          <span className="visually-hidden">{profile.brand}</span>
-          <Letters text={profile.brand} accent />
+          <span className="visually-hidden">{profile.heroName}</span>
+          <Letters text={profile.heroName} accent />
         </h1>
 
         <p className={styles.role}>
