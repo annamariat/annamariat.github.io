@@ -24,7 +24,7 @@ export default function Employers() {
         <Projects />
         <Contacts forEmployers />
       </main>
-      <Footer />
+      <Footer forEmployers />
     </>
   );
 }
