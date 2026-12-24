@@ -11,7 +11,6 @@ import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { Projects } from '@/components/Projects';
 import { Services } from '@/components/Services';
-import { Skills } from '@/components/Skills';
 import { Starfield } from '@/components/Starfield';
 
 export default function Home() {
@@ -25,8 +24,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <About />
-        <Skills />
-        <Projects />
+        <Projects limit={3} />
         <CaseStudy />
         <Services />
         <Faq />

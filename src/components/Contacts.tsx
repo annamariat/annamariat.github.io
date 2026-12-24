@@ -6,7 +6,7 @@ import { GOALS, reachGoal } from '@/lib/metrika';
 import { Reveal } from './Reveal';
 import styles from './Contacts.module.scss';
 
-export function Contacts() {
+export function Contacts({ forEmployers = false }: { forEmployers?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   // Встроенные браузеры мессенджеров часто не открывают mailto: и блокируют
@@ -46,12 +46,18 @@ export function Contacts() {
     <section id="contacts" className={styles.section} aria-labelledby="contacts-title">
       <Reveal className={styles.box}>
         <div className={styles.planet} aria-hidden="true" />
-        <p className={styles.label}>07 · Контакты</p>
+        <p className={styles.label}>Контакты</p>
         <h2 id="contacts-title" className={styles.title}>
-          Давайте построим <em><span style={{ whiteSpace: 'nowrap' }}>что-то</span> большое</em>
+          {forEmployers ? (
+            <>Давайте построим <em><span style={{ whiteSpace: 'nowrap' }}>что-то</span> большое</em></>
+          ) : (
+            <>Есть задача? <em>Найдём решение</em></>
+          )}
         </h2>
         <p className={styles.text}>
-          Не знаете, с чего начать? Напишите — первая консультация бесплатно, и я предложу решение под вашу задачу.
+          {forEmployers
+            ? 'Ищете разработчика в команду? Напишите — расскажу о проектах и отвечу на вопросы.'
+            : 'Сайт, веб-приложение или отчёты из базы данных: опишите задачу простыми словами. Первая консультация бесплатно, предложу решение, назову цену и сроки.'}
         </p>
 
         <div className={styles.links}>

@@ -1,18 +1,29 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { triggerWarp } from './Starfield';
 import styles from './Header.module.scss';
 
-const links = [
+const clientLinks = [
   { href: '#about', label: 'Обо мне' },
-  { href: '#skills', label: 'Навыки' },
   { href: '#projects', label: 'Работы' },
   { href: '#services', label: 'Услуги' },
   { href: '#contacts', label: 'Контакты' },
+  { href: '/employers/', label: 'Работодателям' },
+];
+
+const employerLinks = [
+  { href: '#about', label: 'Обо мне' },
+  { href: '#skills', label: 'Навыки' },
+  { href: '#projects', label: 'Работы' },
+  { href: '#contacts', label: 'Контакты' },
+  { href: '/', label: 'Заказчикам' },
 ];
 
 export function Header() {
+  const isEmployers = usePathname().startsWith('/employers');
+  const links = isEmployers ? employerLinks : clientLinks;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -33,6 +44,7 @@ export function Header() {
   // какой раздел сейчас на экране — тот пункт меню и подсвечиваем
   useEffect(() => {
     const sections = links
+      .filter((l) => l.href.startsWith('#'))
       .map((l) => document.querySelector(l.href))
       .filter((el): el is Element => el !== null);
     const observer = new IntersectionObserver(
@@ -46,7 +58,7 @@ export function Header() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [links]);
 
   const go = () => {
     triggerWarp();
@@ -55,7 +67,7 @@ export function Header() {
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-      <a href="#top" className={styles.logo} onClick={go} aria-label="anna.dev — в начало страницы">
+      <a href={isEmployers ? '/' : '#top'} className={styles.logo} onClick={go} aria-label="anna.dev — в начало страницы">
         <span className={styles.logoMark} aria-hidden="true" />
         <span>
           anna<span className={styles.logoDot}>.</span>dev

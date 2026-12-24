@@ -13,7 +13,7 @@ export function Footer() {
         <a href={profile.sourceCode} target="_blank" rel="noreferrer" data-goal={GOALS.github}>
           посмотреть код
         </a>{' '}
-        · <a href="/privacy/">политика конфиденциальности</a>
+        · <a href="/employers/">работодателям</a> · <a href="/privacy/">политика конфиденциальности</a>
       </p>
     </footer>
   );

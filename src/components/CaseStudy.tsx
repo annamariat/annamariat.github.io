@@ -10,7 +10,7 @@ export function CaseStudy() {
   return (
     <Section
       id="case"
-      index="04"
+      index="03"
       label="Кейс"
       title={
         <>

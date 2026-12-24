@@ -26,7 +26,7 @@ export function Hero() {
       <div className={styles.text}>
         <p className={styles.status}>
           <span className={styles.pulse} aria-hidden="true" />
-          Открыта к предложениям · {profile.city}, {profile.timezone}
+          Открыта для ваших идей и задач · {profile.city}, {profile.timezone}
         </p>
 
         <h1 className={styles.title}>
@@ -35,16 +35,16 @@ export function Hero() {
         </h1>
 
         <p className={styles.role}>
-          <span className={styles.roleMark}>{'//'}</span> {profile.role}
+          <span className={styles.roleMark}>{'//'}</span> Сайты и веб-приложения для бизнеса
         </p>
-        <p className={styles.tagline}>{profile.tagline}</p>
+        <p className={styles.tagline}>Создаю интерфейсы, которые хочется трогать, и сервисы, которым можно доверять. Сайты без шаблонов, качественный код, чтобы проект мог расти. Помогу и с отчётами на PostgreSQL. Чита и вся Россия.</p>
 
         <div className={styles.actions}>
           <WarpLink href="#projects" className={styles.primary} magnetic>
             Смотреть работы
             <span aria-hidden="true">→</span>
           </WarpLink>
-          <WarpLink href="#services" className={styles.secondary} magnetic>
+          <WarpLink href="#contacts" className={styles.secondary} magnetic>
             Обсудить проект
           </WarpLink>
         </div>
