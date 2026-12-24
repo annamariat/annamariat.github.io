@@ -27,8 +27,8 @@ export function Projects({ limit }: { limit?: number }) {
         ))}
       </div>
       {limit && (
-        <p className={styles.lead}>
-          <a href="/employers/#projects">Все проекты →</a>
+        <p className={styles.more}>
+          <a href="/employers/#projects">Все проекты <span aria-hidden="true">→</span></a>
         </p>
       )}
     </Section>

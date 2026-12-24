@@ -310,3 +310,60 @@
     grid-column: span 6;
   }
 }
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+
+  a {
+    display: inline-flex;
+    gap: 12px;
+    padding: 16px 32px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(#0d0b1f, #0d0b1f) padding-box,
+      linear-gradient(90deg, #8b7bff, #3ee6f5, #8b7bff) border-box;
+    background-size: 200% 100%;
+    color: #eceaff;
+    font-weight: 700;
+    text-decoration: none;
+    animation: moreGlow 3s linear infinite;
+    transition: transform 0.25s, box-shadow 0.25s;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(62, 230, 245, 0.35);
+    }
+
+    span {
+      animation: moreArrow 1.4s ease-in-out infinite;
+    }
+
+    &:hover span {
+      animation: none;
+      transform: translateX(8px);
+    }
+  }
+}
+
+@keyframes moreGlow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes moreArrow {
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more a,
+  .more a span {
+    animation: none;
+  }
+}
