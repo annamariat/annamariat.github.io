@@ -4,8 +4,8 @@ import { METRIKA_CLICKMAP, METRIKA_WEBVISOR, SITE_URL } from '@/data/site';
 import styles from './privacy.module.scss';
 
 export const metadata: Metadata = {
-  title: 'Политика конфиденциальности — anna.dev',
-  description: 'Какие данные собирает сайт anna.dev и как ими пользуются.',
+  title: 'Политика конфиденциальности — annadev.studio',
+  description: 'Какие данные собирает сайт annadev.studio и как ими пользуются.',
   alternates: { canonical: '/privacy/' },
 };
 
