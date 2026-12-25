@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import styles from '@/components/Projects.module.scss';
+import { profile } from '@/data/profile';
 import { About } from '@/components/About';
 import { Contacts } from '@/components/Contacts';
 import { Footer } from '@/components/Footer';
@@ -19,6 +21,12 @@ export default function Employers() {
       <Starfield />
       <Header />
       <main id="main">
+        <p className={styles.more} style={{ margin: '130px 24px 0', flexWrap: 'wrap', alignItems: 'center', gap: 20, textAlign: 'center' }}>
+          Этот сайт я сделала сама, от дизайна до публикации
+          <a href={profile.sourceCode} target="_blank" rel="noreferrer">
+            заглянуть внутрь <span aria-hidden="true">→</span>
+          </a>
+        </p>
         <About />
         <Skills />
         <Projects />
