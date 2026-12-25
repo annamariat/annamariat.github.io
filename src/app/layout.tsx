@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { StarCursor } from '@/components/StarCursor';
 import { TouchSpark } from '@/components/TouchSpark';
 import { Golos_Text, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Analytics />
         <TouchSpark />
+        <StarCursor />
       </body>
     </html>
   );
