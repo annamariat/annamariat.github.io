@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { TouchSpark } from '@/components/TouchSpark';
 import { Golos_Text, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
 import { SITE_URL } from '@/data/site';
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Analytics />
+        <TouchSpark />
       </body>
     </html>
   );
