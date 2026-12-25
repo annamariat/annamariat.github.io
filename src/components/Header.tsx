@@ -90,13 +90,19 @@ export function Header() {
       <div className={styles.side}>
         <button
           type="button"
-          className={styles.burger}
+          className={`${styles.burger} ${styles.menuBtn}`}
           aria-expanded={open}
           aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
           onClick={() => setOpen((v) => !v)}
         >
-          <span />
-          <span />
+          <em className={styles.menuInner}>
+            <b aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </b>
+            {open ? 'Закрыть' : 'Меню'}
+          </em>
         </button>
       </div>
 

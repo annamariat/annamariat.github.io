@@ -166,3 +166,48 @@
     transform: none;
   }
 }
+
+.burger.menuBtn {
+  width: auto;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+}
+
+.menuInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  color: #eceaff;
+
+  b {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 18px;
+  }
+
+  i {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8b7bff, #3ee6f5);
+    transition: transform 0.25s, opacity 0.25s;
+  }
+}
+
+.menuBtn[aria-expanded='true'] .menuInner {
+  i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  i:nth-child(2) {
+    opacity: 0;
+  }
+
+  i:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
