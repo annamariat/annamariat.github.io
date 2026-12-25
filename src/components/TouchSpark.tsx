@@ -2,37 +2,38 @@
 
 import { useEffect } from 'react';
 
-// Вспышка под пальцем: только для касаний, мышь не трогаем
+// Вспышка под пальцем
 export function TouchSpark() {
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const spark = (x: number, y: number, size: number, css: string, dx: number, dy: number, scale: number) => {
       const el = document.createElement('span');
       el.setAttribute('aria-hidden', 'true');
-      el.style.cssText = `position:fixed;left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;pointer-events:none;z-index:9999;${css}`;
+      el.style.cssText = `position:fixed;left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;pointer-events:none;z-index:2147483647;${css}`;
       document.body.appendChild(el);
       el.animate(
         [
-          { transform: 'translate(0, 0) scale(0.4)', opacity: 1 },
+          { transform: 'translate(0, 0) scale(0.5)', opacity: 1 },
           { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0 },
         ],
-        { duration: 600, easing: 'ease-out' },
+        { duration: 900, easing: 'ease-out' },
       ).onfinish = () => el.remove();
     };
 
-    const onTap = (e: PointerEvent) => {
-      if (e.pointerType !== 'touch') return;
-      spark(e.clientX, e.clientY, 44, 'border:2px solid #3ee6f5;box-shadow:0 0 18px #8b7bff;', 0, 0, 1.8);
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI * 2 * i) / 6;
+    const onTouch = (e: TouchEvent) => {
+      const { clientX: x, clientY: y } = e.changedTouches[0];
+      spark(x, y, 70, 'border:3px solid #3ee6f5;box-shadow:0 0 30px #8b7bff, inset 0 0 20px #8b7bff;', 0, 0, calm ? 1 : 2);
+      if (calm) return;
+      for (let i = 0; i < 10; i++) {
+        const a = (Math.PI * 2 * i) / 10;
         const color = i % 2 ? '#3ee6f5' : '#8b7bff';
-        spark(e.clientX, e.clientY, 7, `background:${color};box-shadow:0 0 8px ${color};`, Math.cos(a) * 42, Math.sin(a) * 42, 0.6);
+        spark(x, y, 12, `background:${color};box-shadow:0 0 14px ${color};`, Math.cos(a) * 80, Math.sin(a) * 80, 0.5);
       }
     };
 
-    window.addEventListener('pointerup', onTap);
-    return () => window.removeEventListener('pointerup', onTap);
+    document.addEventListener('touchstart', onTouch, { passive: true });
+    return () => document.removeEventListener('touchstart', onTouch);
   }, []);
 
   return null;
