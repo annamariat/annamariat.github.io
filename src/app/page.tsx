@@ -23,7 +23,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <About />
+        <About journeyOnly />
         <Projects limit={3} />
         <CaseStudy />
         <CaseVertical />
