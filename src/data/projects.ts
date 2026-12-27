@@ -47,7 +47,6 @@ export const projects: Project[] = [
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'SVG', 'Canvas', 'Node.js'],
     image: '/projects/vertical-group.webp',
-    fullImage: '/projects/vertical-group-full.webp',
     note: 'Макеты для обсуждения с владельцем сайта — покажу на собеседовании.',
   },
   {

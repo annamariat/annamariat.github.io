@@ -20,7 +20,7 @@ export function Projects({ limit }: { limit?: number }) {
         У каждого проекта есть живое демо — открывайте и нажимайте. Длинные страницы прокручиваются прямо в карточке.
       </p>
       <div className={styles.grid}>
-        {projects.slice(0, limit).map((project, i) => (
+        {projects.filter((p) => p.id !== 'vertical-group').slice(0, limit).map((project, i) => (
           <Reveal key={project.id} className={styles.cell} delay={(i % 3) * 0.08}>
             <ProjectCard project={project} />
           </Reveal>

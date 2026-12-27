@@ -12,7 +12,7 @@ export function Faq() {
   return (
     <Section
       id="faq"
-      index="05"
+      index="06"
       label="Вопросы"
       title={
         <>

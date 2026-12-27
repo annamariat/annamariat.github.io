@@ -8,7 +8,7 @@ export function Services() {
   return (
     <Section
       id="services"
-      index="04"
+      index="05"
       label="Услуги"
       title={
         <>

@@ -14,6 +14,18 @@ export function FloatingContact() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
+
+  // копируем адрес; если браузер не разрешил, открываем почту
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   useEffect(() => {
     let pastHero = false;
@@ -71,26 +83,35 @@ export function FloatingContact() {
       goal: GOALS.telegram,
     },
     profile.max && { href: profile.max, label: 'MAX', icon: 'M', className: styles.max, goal: GOALS.max },
-    { href: `mailto:${profile.email}`, label: 'Почта', icon: '@', className: styles.mail, goal: GOALS.email },
+    { href: `mailto:${profile.email}`, label: 'Написать на почту', icon: '@', className: styles.mail, goal: GOALS.email },
   ].filter(Boolean) as { href: string; label: string; icon: string; className: string; goal: string }[];
 
   return (
     <div ref={rootRef} className={`${styles.root} ${visible ? styles.visible : ''}`} inert={!visible}>
       <ul id="floating-contact-menu" className={`${styles.menu} ${open ? styles.menuOpen : ''}`} inert={!open}>
         {links.map((link, i) => (
-          <li key={link.label} style={{ '--i': i } as React.CSSProperties}>
+          <li key={link.href} style={{ '--i': i } as React.CSSProperties}>
             <a
               href={link.href}
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel="noreferrer"
               className={styles.item}
               data-goal={link.goal}
-              onClick={() => setOpen(false)}
+              onClick={(e) => {
+                if (link.href.startsWith('mailto:')) {
+                  e.preventDefault();
+                  copyEmail();
+                } else {
+                  setOpen(false);
+                }
+              }}
             >
               <span className={`${styles.itemIcon} ${link.className}`} aria-hidden="true">
                 {link.icon}
               </span>
-              {link.label}
+              <span aria-live="polite">
+                {copied && link.href.startsWith('mailto:') ? 'Адрес скопирован ✓' : link.label}
+              </span>
             </a>
           </li>
         ))}
