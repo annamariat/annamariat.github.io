@@ -37,7 +37,7 @@ export function Hero() {
         <p className={styles.role}>
           <span className={styles.roleMark}>{'//'}</span> Веб-дизайнер, веб-разработчик
         </p>
-        <p className={styles.tagline}>Создаю интерфейсы, которые хочется трогать, и сервисы, которым можно доверять. Сайты без шаблонов, качественный код, чтобы проект мог расти. Помогу и с отчётами на PostgreSQL. Чита и вся Россия.</p>
+        <p className={styles.tagline}>Создаю интерфейсы, которые хочется трогать, и сервисы, которым можно доверять.</p>
 
         <div className={styles.actions}>
           <WarpLink href="#projects" className={styles.primary} magnetic>
