@@ -49,7 +49,7 @@ export function Contacts({ forEmployers = false }: { forEmployers?: boolean }) {
         <p className={styles.label}>Контакты</p>
         <h2 id="contacts-title" className={styles.title}>
           {forEmployers ? (
-            <>Давайте построим <em><span style={{ whiteSpace: 'nowrap' }}>что-то</span> большое</em></>
+            <>Давайте построим <em><span style={{ whiteSpace: 'nowrap' }}>что-то</span> большее</em></>
           ) : (
             <>Есть задача? <em>Найдём решение</em></>
           )}
