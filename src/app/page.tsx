@@ -1,4 +1,3 @@
-import { CaseVertical } from '@/components/CaseVertical';
 import { About } from '@/components/About';
 import { ConsoleGreeting } from '@/components/ConsoleGreeting';
 import { CaseStudy } from '@/components/CaseStudy';
@@ -26,7 +25,6 @@ export default function Home() {
         <About journeyOnly />
         <Projects limit={3} />
         <CaseStudy />
-        <CaseVertical />
         <Services />
         <Faq />
         <Contacts />
