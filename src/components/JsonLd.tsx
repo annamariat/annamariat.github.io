@@ -34,7 +34,7 @@ export function JsonLd() {
     name: `${profile.brand} — разработка сайтов`,
     description: 'Сайты, лендинги и веб-приложения под ключ: от дизайна до публикации.',
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og.jpg`,
+    image: `${SITE_URL}/og-v2.jpg`,
     email: profile.email,
     address,
     areaServed: [

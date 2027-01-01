@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: 'Сайты, лендинги и веб-приложения под ключ. Чита и удалённо по всей России. Посмотрите мои работы.',
     type: 'website',
     locale: 'ru_RU',
-    images: ['/og.jpg'],
+    images: ['/og-v2.jpg'],
   },
   icons: { icon: '/icon.svg' },
 };
